@@ -644,6 +644,7 @@
       }
     }
   </style>
+  <script>if(location.pathname.endsWith(".html")){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"");history.replaceState(null,"",p+location.search+location.hash);}</script>
 </head>
 
 <body>
@@ -654,12 +655,12 @@
 
   <!-- NAVIGATION -->
   <nav class="subpage-nav">
-    <a href="../index.html" class="nLogo"><img src="../src/img/Teral/teral_n.png" alt="Teral IT"></a>
-    <a href="../index.html" class="nBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    <a href="/" class="nLogo"><img src="../src/img/Teral/teral_n.png" alt="Teral IT"></a>
+    <a href="/" class="nBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6" />
       </svg>Volver al inicio</a>
-    <a href="../contacto.html" class="nBtn">Hablar con un experto</a>
+    <a href="/contacto" class="nBtn">Hablar con un experto</a>
   </nav>
 
   <!-- ASYMMETRIC HERO -->
@@ -669,7 +670,7 @@
       <h1>Integración de<br><em>Sistemas ERP</em></h1>
       <p>Conectamos SAP Business One, Odoo, Microsip y otras plataformas administrativas con tus sistemas comerciales. Datos perfectamente unificados, flujos automatizados y operación en tiempo real sin procesos ni recapturas manuales.</p>
       <div class="hBtns">
-        <a href="../contacto.html" class="bA">Evaluar mi ERP →</a>
+        <a href="/contacto" class="bA">Evaluar mi ERP →</a>
         <a href="#capacidades" class="bB">Ver capacidades</a>
       </div>
     </div>
@@ -804,11 +805,11 @@
         <span class="ltag">¿Listo para unificar tus sistemas?</span>
         <h3>Lleva tu administración al<br>siguiente nivel tecnológico.</h3>
         <p>Analizamos la arquitectura de tu ERP actual y diseñamos una propuesta de integración ágil para optimizar tus operaciones.</p>
-        <a href="../contacto.html" class="bA">Iniciar consultoría gratuita →</a>
+        <a href="/contacto" class="bA">Iniciar consultoría gratuita →</a>
       </div>
 
       <!-- NEXT SERVICE PREVIEW CARD -->
-      <a href="redes.html" class="customCaseCard vis" id="nextCaseCard">
+      <a href="/servicios/redes" class="customCaseCard vis" id="nextCaseCard">
         <span class="nextCaseHeader">Siguiente Servicio</span>
         <div class="caseCardHeader">
           <h2 class="caseCardTitle">Redes & Infraestructura</h2>
@@ -831,7 +832,7 @@
   <!-- LIGHT FOOTER -->
   <footer style="position:relative;z-index:2;padding:1.8rem clamp(1.5rem,4vw,3rem);background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
     <div style="color:var(--ink2);font-size:12.5px;"><span style="color:var(--ink);font-weight:600;">Teral IT Solutions</span> &nbsp;·&nbsp; © 2026</div>
-    <a href="../index.html" class="nBack" style="color:var(--ink2);">← Volver al inicio</a>
+    <a href="/" class="nBack" style="color:var(--ink2);">← Volver al inicio</a>
   </footer>
 
   <script>

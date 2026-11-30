@@ -741,7 +741,7 @@ if (canvas) {
     banner.className = 'cookie-banner';
     banner.innerHTML = `
         <div class="cookie-text">
-            Utilizamos cookies propias y de terceros para analizar el tráfico del sitio y personalizar el contenido. Puedes aceptar todas las cookies, rechazar las no esenciales o consultar nuestra <a href="politica-cookies.html">Política de Cookies</a> y <a href="aviso-privacidad.html">Aviso de Privacidad</a> para obtener más información.
+            Utilizamos cookies propias y de terceros para analizar el tráfico del sitio y personalizar el contenido. Puedes aceptar todas las cookies, rechazar las no esenciales o consultar nuestra <a href="/politica-cookies">Política de Cookies</a> y <a href="/aviso-privacidad">Aviso de Privacidad</a> para obtener más información.
         </div>
         <div class="cookie-btns">
             <button class="cookie-btn cookie-btn--reject" id="cookieReject">Rechazar</button>

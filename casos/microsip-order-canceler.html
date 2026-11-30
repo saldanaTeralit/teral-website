@@ -987,6 +987,7 @@
       }
     }
   </style>
+  <script>if(location.pathname.endsWith(".html")){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"");history.replaceState(null,"",p+location.search+location.hash);}</script>
 </head>
 
 <body>
@@ -997,12 +998,12 @@
 
   <!-- NAVIGATION -->
   <nav class="subpage-nav">
-    <a href="../index.html" class="nLogo"><img src="../src/img/Teral/teral_n.png" alt="Teral IT"></a>
-    <a href="../casos.html" class="nBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    <a href="/" class="nLogo"><img src="../src/img/Teral/teral_n.png" alt="Teral IT"></a>
+    <a href="/casos/" class="nBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6" />
       </svg>Volver a casos de éxito</a>
-    <a href="../contacto.html" class="nBtn">Hablar con un experto</a>
+    <a href="/contacto" class="nBtn">Hablar con un experto</a>
   </nav>
 
   <!-- ASYMMETRIC HERO -->
@@ -1012,7 +1013,7 @@
       <h1>Cancelador automático de pedidos<br>en segundo plano para<br><em>Grupo BodeVidrio</em></h1>
       <p>Diseñamos un servicio a la medida instalado directamente en el servidor que monitorea de forma autónoma la base de datos de Microsip, liberando unidades de inventario mediante la cancelación segura de pedidos que exceden la tolerancia permitida.</p>
       <div class="hBtns">
-        <a href="../contacto.html" class="bA">Quiero una solución similar →</a>
+        <a href="/contacto" class="bA">Quiero una solución similar →</a>
         <a href="#reto" class="bB">Ver detalles del caso</a>
       </div>
     </div>
@@ -1188,11 +1189,11 @@
         <span class="ltag">¿Quieres optimizar tus inventarios?</span>
         <h3>Automatiza tus procesos ERP y libera recursos.</h3>
         <p>Creamos middleware, servicios de red, utilidades de sincronización y automatizaciones a la medida sobre Microsip y otros ERPs del mercado.</p>
-        <a href="../contacto.html" class="bA">Agendar consultoría gratuita →</a>
+        <a href="/contacto" class="bA">Agendar consultoría gratuita →</a>
       </div>
 
       <!-- NEXT CASE PREVIEW CARD -->
-      <a href="logispro-cloud.html" class="customCaseCard vis" id="nextCaseCard">
+      <a href="/casos/logispro-cloud" class="customCaseCard vis" id="nextCaseCard">
         <span class="nextCaseHeader">Siguiente Caso de Éxito</span>
         <div class="caseCardHeader">
           <h2 class="caseCardTitle">W Brand: Soporte TI & Redes</h2>
@@ -1210,7 +1211,7 @@
   <!-- LIGHT FOOTER -->
   <footer style="position:relative;z-index:2;padding:1.8rem clamp(1.5rem,4vw,3rem);background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
     <div style="color:var(--ink2);font-size:12.5px;"><span style="color:var(--ink);font-weight:600;">Teral IT Solutions</span> &nbsp;·&nbsp; © 2026</div>
-    <a href="../casos.html" class="nBack" style="color:var(--ink2);">← Volver a casos de éxito</a>
+    <a href="/casos/" class="nBack" style="color:var(--ink2);">← Volver a casos de éxito</a>
   </footer>
 
   <script>

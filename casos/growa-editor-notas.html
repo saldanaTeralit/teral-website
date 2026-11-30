@@ -866,6 +866,7 @@
       }
     }
   </style>
+  <script>if(location.pathname.endsWith(".html")){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"");history.replaceState(null,"",p+location.search+location.hash);}</script>
 </head>
 
 <body>
@@ -876,12 +877,12 @@
 
   <!-- NAVIGATION -->
   <nav class="subpage-nav">
-    <a href="../index.html" class="nLogo"><img src="../src/img/Teral/teral_n.png" alt="Teral IT"></a>
-    <a href="../casos.html" class="nBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    <a href="/" class="nLogo"><img src="../src/img/Teral/teral_n.png" alt="Teral IT"></a>
+    <a href="/casos/" class="nBack"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6" />
       </svg>Volver a casos de éxito</a>
-    <a href="../contacto.html" class="nBtn">Hablar con un experto</a>
+    <a href="/contacto" class="nBtn">Hablar con un experto</a>
   </nav>
 
   <!-- ASYMMETRIC HERO -->
@@ -891,7 +892,7 @@
       <h1>Editor de notas adicionales en<br>pedidos Microsip para<br><em>Growa Greenhouse</em></h1>
       <p>Diseñamos y desarrollamos una aplicación de escritorio nativa en C# .NET que resuelve la limitación operativa de Microsip para editar notas de artículos en cotizaciones y pedidos ya guardados. La herramienta se conecta directamente de forma segura a la base de datos Firebird, permitiendo recuperar partidas mediante folio y modificar notas al instante con un estricto registro de logs.</p>
       <div class="hBtns">
-        <a href="../contacto.html" class="bA">Quiero una solución similar →</a>
+        <a href="/contacto" class="bA">Quiero una solución similar →</a>
         <a href="#reto" class="bB">Ver detalles del caso</a>
       </div>
     </div>
@@ -1044,11 +1045,11 @@
         <span class="ltag">¿Necesitas optimizar tus flujos en Microsip?</span>
         <h3>Flexibiliza tu ERP sin perder integridad.</h3>
         <p>Desarrollamos complementos y aplicaciones de escritorio que amplían la capacidad de tus sistemas de forma segura y auditada.</p>
-        <a href="../contacto.html" class="bA">Agendar consultoría gratuita →</a>
+        <a href="/contacto" class="bA">Agendar consultoría gratuita →</a>
       </div>
 
       <!-- NEXT CASE PREVIEW CARD -->
-      <a href="growa-reporteador-compras.html" class="customCaseCard vis" id="nextCaseCard">
+      <a href="/casos/growa-reporteador-compras" class="customCaseCard vis" id="nextCaseCard">
         <span class="nextCaseHeader">Siguiente Caso de Éxito</span>
         <div class="caseCardHeader">
           <h2 class="caseCardTitle">Growa: Reporteador de Compras</h2>
@@ -1066,7 +1067,7 @@
   <!-- LIGHT FOOTER -->
   <footer style="position:relative;z-index:2;padding:1.8rem clamp(1.5rem,4vw,3rem);background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
     <div style="color:var(--ink2);font-size:12.5px;"><span style="color:var(--ink);font-weight:600;">Teral IT Solutions</span> &nbsp;·&nbsp; © 2026</div>
-    <a href="../casos.html" class="nBack" style="color:var(--ink2);">← Volver a casos de éxito</a>
+    <a href="/casos/" class="nBack" style="color:var(--ink2);">← Volver a casos de éxito</a>
   </footer>
 
   <script>

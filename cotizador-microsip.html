@@ -5,7 +5,7 @@
   <script>
     (function() {
       if (sessionStorage.getItem('teral_session') !== 'active') {
-        window.location.replace('login.html');
+        window.location.replace('/login');
       }
     })();
   </script>
@@ -526,6 +526,7 @@
       }
     }
   </style>
+  <script>if(location.pathname.endsWith(".html")){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"");history.replaceState(null,"",p+location.search+location.hash);}</script>
 </head>
 
 <body>
@@ -538,10 +539,10 @@
 
   <!-- Navigation -->
   <nav class="caseNav">
-    <a href="index.html#cases" class="backLink">← Volver a casos de éxito</a>
+    <a href="/#cases" class="backLink">← Volver a casos de éxito</a>
     <div style="display: flex; align-items: center; gap: 1.5rem;">
       <a href="#" onclick="sessionStorage.removeItem('teral_session'); window.location.reload();" class="backLink logoutLink">Cerrar Sesión</a>
-      <a href="index.html" class="nBtn" style="text-decoration:none;display:inline-flex;align-items:center;">
+      <a href="/" class="nBtn" style="text-decoration:none;display:inline-flex;align-items:center;">
         Teral IT Solutions
       </a>
     </div>
@@ -780,7 +781,7 @@ Server=192.168.1.150;Port=3050;Database=C:\Microsip Datos\TERAL_SOLUTIONS.FDB;Us
     <div class="caseFooter-info">
       <span>Teral IT Solutions</span> &nbsp;·&nbsp; © 2026
     </div>
-    <a href="index.html" class="caseFooter-link">← Volver al Inicio</a>
+    <a href="/" class="caseFooter-link">← Volver al Inicio</a>
   </footer>
 
   <!-- Scripts -->

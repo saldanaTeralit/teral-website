@@ -259,6 +259,7 @@
       color: #fff;
     }
   </style>
+  <script>if(location.pathname.endsWith(".html")){var p=location.pathname.replace(/\/index\.html$/,"/").replace(/\.html$/,"");history.replaceState(null,"",p+location.search+location.hash);}</script>
 </head>
 
 <body>
@@ -271,7 +272,7 @@
 
   <div class="login-container">
     <!-- Teral Logo Link -->
-    <a href="index.html" class="login-logo">
+    <a href="/" class="login-logo">
       <img src="src/img/Teral/teral_n.png" alt="Teral IT Solutions" height="42">
     </a>
 
@@ -326,7 +327,7 @@
     </div>
 
     <!-- Back Button to landing -->
-    <a href="index.html" class="back-to-site">
+    <a href="/" class="back-to-site">
       ← Volver al sitio principal
     </a>
   </div>
@@ -406,7 +407,7 @@
           
           setTimeout(() => {
             sessionStorage.setItem('teral_session', 'active');
-            window.location.href = 'cotizador-microsip.html';
+            window.location.href = '/cotizador-microsip';
           }, 800); // Elegant wait for visual validation complete
         } else {
           // FAILURE: Restore state and trigger premium shake feedback
