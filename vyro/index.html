@@ -2748,14 +2748,38 @@
       justify-content: flex-end;
     }
 
-    /* ── RESPONSIVE ─────────────────────────────────────────────────────── */
+    /* ── RESPONSIVE (TABLET Y MÓVIL) ────────────────────────────────────── */
     @media (max-width: 1024px) {
+      .hero {
+        min-height: auto;
+        padding: 48px 0 60px;
+      }
+
+      .hero-copy {
+        padding-top: 0;
+      }
+
+      .hero-grid,
+      .studio-showcase,
+      #studio-view-mobile.studio-showcase,
+      .wa-bot-grid,
+      .pricing-grid,
+      .addons-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      #vista-previa {
+        min-height: auto;
+        padding: 64px 0;
+      }
+
       #vista-previa .section-title {
         white-space: normal;
       }
 
-      #studio-view-mobile.studio-showcase {
-        grid-template-columns: 1fr;
+      .studio-showcase {
+        min-height: auto;
       }
 
       .studio-mobile-stage {
@@ -2766,88 +2790,36 @@
 
       .studio-matte-phone {
         transform: none;
-        width: 270px;
+        width: 268px;
+      }
+
+      .studio-right-col {
+        padding-top: 0;
+        align-items: stretch;
       }
 
       .studio-narrative {
         padding-top: 0;
-        min-height: 220px;
+        min-height: 210px;
       }
 
-      .studio-narrative-item {
+      .studio-narrative-item,
+      .mobile-narrative-item {
         inset: 0;
       }
 
-      .hero-copy {
-        padding-top: 0;
-      }
-
-      .hero-grid,
-      .studio-showcase,
-      .wa-bot-grid,
-      .studio-panel.active,
-      .compare-grid,
-      .pricing-grid,
-      .addons-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .device-stage {
-        padding: 0 0 110px 0;
-      }
-
-      .android-frame {
-        right: 12px;
-        bottom: 0;
-        width: 205px;
-      }
-
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .flow-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-
-      .studio-tabs,
-      .features-grid,
-      .flow-grid,
-      .hero-kpis,
-      .stamps-grid,
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
       .device-stage {
         padding: 0;
       }
 
-      .android-frame,
-      .real-phone-wrap,
-      .hero-static-phone {
-        position: relative;
-        right: auto;
-        bottom: auto;
-        margin: 20px auto 0;
-        animation: none;
-        transform: none;
-      }
-
-      .hero-static-stage {
-        padding: 0;
+      .wa-bot-section {
+        padding: 72px 0;
       }
 
       .wa-stage {
         min-height: auto;
         flex-direction: column;
-        gap: 20px;
+        gap: 24px;
       }
 
       .wa-laptop,
@@ -2859,16 +2831,285 @@
         top: auto;
         bottom: auto;
         width: 100%;
-        transform: none;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
 
       .wa-phone-front {
-        max-width: 240px;
+        max-width: 248px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 18px;
       }
 
-      .map-driver-card {
-        width: 185px;
+      .section {
+        padding: 56px 0;
       }
+
+      /* Navbar móvil limpia en una sola fila */
+      .nav-inner {
+        height: 64px;
+        gap: 10px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand-lockup svg {
+        height: 22px !important;
+      }
+
+      .brand-lockup img {
+        height: 17px !important;
+      }
+
+      .brand-sep {
+        height: 18px !important;
+      }
+
+      .nav-actions a[href="#vista-previa"] {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+      }
+
+      /* Hero móvil */
+      .hero {
+        padding: 32px 0 44px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.65rem, 6.8vw, 2.2rem);
+        line-height: 1.42;
+        margin-bottom: 14px;
+      }
+
+      .hero-sub {
+        font-size: 14.5px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-static-stage {
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .hero-static-phone {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 205px;
+        margin: 22px auto 0;
+        transform: none !important;
+      }
+
+      /* Vista previa oscura móvil */
+      #vista-previa {
+        padding: 52px 0 56px;
+      }
+
+      #vista-previa .section-header {
+        margin-bottom: 26px;
+      }
+
+      #vista-previa .section-title {
+        font-size: clamp(1.45rem, 6vw, 1.9rem);
+        line-height: 1.2;
+      }
+
+      #vista-previa .section-sub {
+        font-size: 13.5px;
+      }
+
+      .studio-mode-bar {
+        margin: -6px 0 26px;
+      }
+
+      .studio-matte-phone {
+        width: 244px;
+      }
+
+      .studio-narrative {
+        min-height: 195px;
+      }
+
+      .studio-narrative-item h3,
+      .mobile-narrative-item h3 {
+        font-size: 1.4rem;
+        line-height: 1.22;
+        margin-bottom: 10px;
+      }
+
+      .studio-narrative-item p,
+      .mobile-narrative-item p {
+        font-size: 14px;
+        line-height: 1.62;
+        max-width: 100%;
+        text-align: left;
+      }
+
+      .pc-slide-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .pc-slide-btn,
+      .mobile-slide-btn {
+        min-width: 0;
+        padding: 0;
+        border-bottom: 1px solid var(--vyro-night-border);
+      }
+
+      /* WhatsApp Bot móvil */
+      .wa-bot-section {
+        padding: 56px 0;
+      }
+
+      .wa-bot-copy h2 {
+        font-size: 1.7rem;
+      }
+
+      .wa-bot-copy .wa-lead {
+        font-size: 14px;
+        text-align: left;
+      }
+
+      .wa-bot-point {
+        padding: 13px 14px;
+      }
+
+      /* Módulos / Capacidades móvil */
+      .section-title {
+        font-size: 1.65rem;
+      }
+
+      .cap-node p {
+        max-width: 100%;
+      }
+
+      /* Planes móvil */
+      .billing-toggle-wrap {
+        margin-bottom: 24px;
+      }
+
+      .billing-toggle {
+        display: flex;
+        width: 100%;
+      }
+
+      .billing-btn {
+        flex: 1 1 0;
+        padding: 10px 6px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .save-tag {
+        display: block;
+        margin: 4px auto 0;
+        width: fit-content;
+        font-size: 9px;
+      }
+
+      .price-card {
+        padding: 24px 20px;
+      }
+
+      .plan-price {
+        font-size: 30px;
+      }
+
+      .pricing-cta-wrap .btn,
+      .addons-toggle-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .addons-toggle-btn {
+        font-size: 12.5px;
+        padding: 10px 12px;
+      }
+
+      .stamps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* CTA y Footer móvil */
+      .cta-banner {
+        padding: 48px 0;
+      }
+
+      .cta-inner {
+        gap: 20px;
+      }
+
+      .cta-inner .btn {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      /* Modal y Lightbox móvil */
+      .modal-backdrop {
+        padding: 12px;
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+
+      .modal-box {
+        margin: auto 0;
+      }
+
+      .modal-head {
+        padding: 14px 18px;
+      }
+
+      .modal-body {
+        padding: 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+
+      .modal-actions .btn {
+        width: 100%;
+      }
+
+      .lightbox-backdrop {
+        padding: 14px;
+      }
+
+      .lightbox-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+      }
+
+      .lightbox-nav.prev { left: 6px; }
+      .lightbox-nav.next { right: 6px; }
     }
   </style>
 </head>
