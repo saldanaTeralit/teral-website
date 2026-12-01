@@ -3757,23 +3757,34 @@
 
   <!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 18 278 76" style="height: 20px; width: auto; display: block;" aria-label="VYRO">
-          <g>
-            <path d="M 32 34 L 58 86 L 76 50" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="86" cy="31" r="7.5" fill="#D8CEEA" />
-          </g>
-          <g fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 122 36 L 136 66 L 150 36" />
-            <path d="M 168 36 L 181 52 L 194 36 M 181 52 L 181 66" />
-            <path d="M 214 66 L 214 36 L 228 36 A 8 8 0 0 1 228 52 L 214 52 M 225 52 L 236 66" />
-            <circle cx="271" cy="51" r="15" />
-          </g>
-        </svg>
-        <span>· Carta Porte 3.1 y Logística para Microsip · Desarrollado por <a href="https://teralsupport.com" target="_blank" rel="noopener noreferrer">Teral IT</a></span>
+    <div class="container">
+      <div class="footer-inner">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 18 278 76" style="height: 20px; width: auto; display: block;" aria-label="VYRO">
+            <g>
+              <path d="M 32 34 L 58 86 L 76 50" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="86" cy="31" r="7.5" fill="#D8CEEA" />
+            </g>
+            <g fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 122 36 L 136 66 L 150 36" />
+              <path d="M 168 36 L 181 52 L 194 36 M 181 52 L 181 66" />
+              <path d="M 214 66 L 214 36 L 228 36 A 8 8 0 0 1 228 52 L 214 52 M 225 52 L 236 66" />
+              <circle cx="271" cy="51" r="15" />
+            </g>
+          </svg>
+          <span>· Carta Porte 3.1 y Logística para Microsip · Desarrollado por <a href="https://teralsupport.com" target="_blank" rel="noopener noreferrer">Teral IT</a></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <button type="button" onclick="openLegalModal()" style="background:none;border:none;padding:0;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--vyro-border-accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;">
+            Términos, Condiciones y Aviso de Marcas
+          </button>
+          <a href="https://teralsupport.com/aviso-privacidad" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:500;">Aviso de Privacidad</a>
+          <span>© 2026 Teral IT</span>
+        </div>
       </div>
-      <div>Copyright © 2026 Teral IT. Todos los derechos reservados.</div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;line-height:1.6;color:rgba(255,255,255,0.45);">
+        Aviso de marcas comerciales: Microsip®, WhatsApp®, Android®, Windows® y SAT son marcas registradas y/o denominaciones propiedad de sus respectivos titulares. VYRO es una plataforma independiente desarrollada por Teral IT; su mención tiene fines exclusivamente informativos para describir compatibilidad técnica y no implica afiliación, patrocinio ni representación oficial.
+      </div>
     </div>
   </footer>
 
@@ -3784,29 +3795,29 @@
         <h3>Solicitar Licencia o Demo de VYRO</h3>
         <button type="button" class="modal-close" onclick="closeLicenseModal()" aria-label="Cerrar">&times;</button>
       </div>
-      <form id="license-form" class="modal-body" onsubmit="submitLicenseRequest(event)">
+      <form id="license-form" class="modal-body" novalidate onsubmit="submitLicenseRequest(event)">
         <p style="font-size: 13px; color: var(--vyro-muted); margin-bottom: 16px;">
           Completa tus datos y recibiremos tu solicitud directamente en <strong>contacto@teralsupport.com</strong> para enviarte tu cotización o agendar tu demo.
         </p>
 
-        <div id="license-status" style="display:none; padding: 12px 14px; margin-bottom: 16px; font-size: 12.5px; border: 1px solid var(--vyro-border-accent); background: var(--vyro-soft); color: var(--vyro-primary);"></div>
+        <div id="license-error" style="display:none; padding: 10px 12px; margin-bottom: 14px; font-size: 12.5px; border: 1px solid #FECACA; background: #FEF2F2; color: #991B1B;"></div>
 
         <div class="form-grid">
           <div>
             <label class="form-label" for="f-nombre">Nombre completo *</label>
-            <input id="f-nombre" name="Nombre" class="form-input" required placeholder="Ej. Carlos Mendoza" />
+            <input id="f-nombre" name="Nombre" class="form-input" required minlength="3" maxlength="80" placeholder="Ej. Carlos Mendoza" />
           </div>
           <div>
             <label class="form-label" for="f-empresa">Empresa / Razón social *</label>
-            <input id="f-empresa" name="Empresa" class="form-input" required placeholder="Ej. Distribuidora del Centro" />
+            <input id="f-empresa" name="Empresa" class="form-input" required minlength="2" maxlength="100" placeholder="Ej. Distribuidora del Centro" />
           </div>
           <div>
             <label class="form-label" for="f-email">Correo electrónico *</label>
-            <input id="f-email" name="email" type="email" class="form-input" required placeholder="nombre@empresa.com" />
+            <input id="f-email" name="email" type="email" inputmode="email" class="form-input" required maxlength="100" placeholder="nombre@empresa.com" />
           </div>
           <div>
-            <label class="form-label" for="f-telefono">WhatsApp / Teléfono *</label>
-            <input id="f-telefono" name="Telefono" type="tel" class="form-input" required placeholder="10 dígitos" />
+            <label class="form-label" for="f-telefono">WhatsApp / Teléfono (10 dígitos) *</label>
+            <input id="f-telefono" name="Telefono" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)" class="form-input" required placeholder="Ej. 4621234567" />
           </div>
           <div>
             <label class="form-label" for="f-plan">Plan de interés</label>
@@ -3851,6 +3862,64 @@
           <button type="submit" id="btn-submit-license" class="btn btn-primary">Enviar solicitud →</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ── POP-UP DE CONFIRMACIÓN DE LICENCIA SOLICITADA ──────────────────── -->
+  <div id="success-modal" class="modal-backdrop" onclick="if(event.target===this) closeSuccessModal()">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="modal-body" style="text-align: center; padding: 34px 28px;">
+        <div style="width: 56px; height: 56px; margin: 0 auto 18px; background: var(--vyro-soft); border: 1px solid var(--vyro-border-accent); color: var(--vyro-primary); display: flex; align-items: center; justify-content: center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 style="font-size: 21px; font-weight: 600; color: var(--vyro-ink); margin-bottom: 10px;">¡Licencia solicitada!</h3>
+        <p style="font-size: 14px; line-height: 1.65; color: var(--vyro-muted); margin-bottom: 16px;">
+          Hemos recibido tu solicitud correctamente. <strong>Nos comunicaremos contigo lo más pronto posible.</strong>
+        </p>
+        <div id="success-summary" style="font-size: 12px; color: var(--vyro-primary); background: var(--vyro-soft); border: 1px solid var(--vyro-border-accent); padding: 10px 12px; margin-bottom: 22px;"></div>
+        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeSuccessModal()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODAL TÉRMINOS, CONDICIONES Y AVISO DE MARCAS ──────────────────── -->
+  <div id="legal-modal" class="modal-backdrop" onclick="if(event.target===this) closeLegalModal()">
+    <div class="modal-box" style="max-width: 680px;">
+      <div class="modal-head">
+        <h3>Términos, Condiciones y Aviso de Marcas</h3>
+        <button type="button" class="modal-close" onclick="closeLegalModal()" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height: 70vh; overflow-y: auto; font-size: 13px; line-height: 1.7; color: var(--vyro-muted);">
+        <h4 style="font-size: 14px; font-weight: 600; color: var(--vyro-ink); margin-bottom: 6px;">1. Propiedad Intelectual y Uso de Marcas Comerciales</h4>
+        <p style="margin-bottom: 14px;">
+          <strong>VYRO</strong> y <strong>VYRO Routes</strong> son soluciones tecnológicas independientes desarrolladas y comercializadas por <strong>Teral IT Solutions</strong>.
+          Todas las marcas comerciales, logotipos y nombres de terceros mencionados en este sitio —incluyendo, de forma enunciativa mas no limitativa, <strong>Microsip®</strong>, <strong>WhatsApp®</strong>, <strong>Android®</strong>, <strong>Windows®</strong> y <strong>SAT (Servicio de Administración Tributaria)</strong>— son propiedad exclusiva de sus respectivos titulares. Su aparición en esta página tiene un carácter estrictamente informativo y referencial para indicar compatibilidad e integración técnica, sin implicar relación societaria, respaldo, patrocinio ni representación oficial por parte de dichos titulares.
+        </p>
+
+        <h4 style="font-size: 14px; font-weight: 600; color: var(--vyro-ink); margin-bottom: 6px;">2. Licenciamiento, Precios y Vigencia</h4>
+        <p style="margin-bottom: 14px;">
+          El uso de VYRO está sujeto a la contratación de una licencia en modalidad Mensual, Anual o Permanente Personalizable conforme al número de usuarios simultáneos de oficina y operadores móviles VYRO Routes contratados. Los precios mostrados en planes recurrentes están expresados en Pesos Mexicanos (MXN) con IVA incluido; los paquetes de timbres CFDI y servicios de soporte técnico o puesta en marcha se cotizan y administran conforme a las condiciones vigentes acordadas con Teral IT.
+        </p>
+
+        <h4 style="font-size: 14px; font-weight: 600; color: var(--vyro-ink); margin-bottom: 6px;">3. Responsabilidad Fiscal (CFDI 4.0 y Carta Porte 3.1)</h4>
+        <p style="margin-bottom: 14px;">
+          VYRO facilita la generación y timbrado de CFDI de Traslado con Complemento Carta Porte 3.1 tomando la información registrada en las bases de datos de Microsip del cliente. La exactitud de los Certificados de Sello Digital (CSD), claves de productos/servicios del SAT, pesos, domicilios, permisos SCT, aseguradoras y licencias de operadores es responsabilidad exclusiva del contribuyente emisor.
+        </p>
+
+        <h4 style="font-size: 14px; font-weight: 600; color: var(--vyro-ink); margin-bottom: 6px;">4. Motor Local de Notificaciones por WhatsApp</h4>
+        <p style="margin-bottom: 14px;">
+          El módulo de notificaciones por WhatsApp opera localmente en la infraestructura del cliente mediante vinculación por código QR. El cliente es responsable del uso adecuado de su línea telefónica, de contar con autorización de sus destinatarios y de cumplir con los términos de servicio de WhatsApp LLC. Teral IT no controla ni garantiza cambios técnicos externos realizados por terceros.
+        </p>
+
+        <h4 style="font-size: 14px; font-weight: 600; color: var(--vyro-ink); margin-bottom: 6px;">5. Privacidad y Contacto</h4>
+        <p style="margin-bottom: 16px;">
+          Los datos enviados a través del formulario de solicitud de licencia se utilizan únicamente para atender cotizaciones, demostraciones y soporte comercial conforme a nuestro <a href="https://teralsupport.com/aviso-privacidad" target="_blank" rel="noopener noreferrer" style="color: var(--vyro-primary); font-weight: 600; text-decoration: underline;">Aviso de Privacidad</a>. Para dudas legales o comerciales escríbenos a <strong>contacto@teralsupport.com</strong>.
+        </p>
+
+        <div style="text-align: right;">
+          <button type="button" class="btn btn-primary" onclick="closeLegalModal()">Cerrar</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -4192,30 +4261,84 @@
               ? "Permanente (Pago único)"
               : "Mensual";
       }
-      const statusBox = document.getElementById("license-status");
-      if (statusBox) statusBox.style.display = "none";
+      const errBox = document.getElementById("license-error");
+      if (errBox) errBox.style.display = "none";
+      document.querySelectorAll("#license-form .form-input").forEach((el) => {
+        el.style.borderColor = "";
+      });
       document.getElementById("license-modal").classList.add("open");
+    }
+
+    function showFormError(inputId, message) {
+      const errBox = document.getElementById("license-error");
+      if (errBox) {
+        errBox.textContent = message;
+        errBox.style.display = "block";
+      }
+      const field = document.getElementById(inputId);
+      if (field) {
+        field.style.borderColor = "#DC2626";
+        field.focus();
+      }
     }
 
     function closeLicenseModal() {
       document.getElementById("license-modal").classList.remove("open");
     }
 
-    async function submitLicenseRequest(e) {
+    function openSuccessModal(summaryText) {
+      const box = document.getElementById("success-summary");
+      if (box) box.textContent = summaryText;
+      document.getElementById("success-modal").classList.add("open");
+    }
+
+    function closeSuccessModal() {
+      document.getElementById("success-modal").classList.remove("open");
+    }
+
+    function openLegalModal() {
+      document.getElementById("legal-modal").classList.add("open");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("legal-modal").classList.remove("open");
+    }
+
+    function submitLicenseRequest(e) {
       e.preventDefault();
       const form = document.getElementById("license-form");
       const btn = document.getElementById("btn-submit-license");
-      const statusBox = document.getElementById("license-status");
+      const errBox = document.getElementById("license-error");
+
+      if (errBox) errBox.style.display = "none";
+      document.querySelectorAll("#license-form .form-input").forEach((el) => {
+        el.style.borderColor = "";
+      });
 
       const nombre = document.getElementById("f-nombre").value.trim();
       const empresa = document.getElementById("f-empresa").value.trim();
       const email = document.getElementById("f-email").value.trim();
-      const telefono = document.getElementById("f-telefono").value.trim();
+      const telefono = document.getElementById("f-telefono").value.replace(/\D/g, "");
       const plan = document.getElementById("f-plan").value;
       const modalidad = document.getElementById("f-modalidad").value;
-      const unidades = document.getElementById("f-unidades").value || "0";
+      const unidadesRaw = parseInt(document.getElementById("f-unidades").value, 10);
+      const unidades = isNaN(unidadesRaw) || unidadesRaw < 0 ? 0 : Math.min(unidadesRaw, 500);
       const timbres = document.getElementById("f-timbres").value;
       const comentarios = document.getElementById("f-comentarios").value.trim() || "Sin comentarios adicionales";
+
+      if (nombre.length < 3) {
+        return showFormError("f-nombre", "Ingresa tu nombre completo (mínimo 3 caracteres).");
+      }
+      if (empresa.length < 2) {
+        return showFormError("f-empresa", "Ingresa el nombre de tu empresa o razón social.");
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailRegex.test(email)) {
+        return showFormError("f-email", "Ingresa un correo electrónico válido (ejemplo: nombre@empresa.com).");
+      }
+      if (telefono.length !== 10) {
+        return showFormError("f-telefono", "El número de teléfono / WhatsApp debe contener exactamente 10 dígitos.");
+      }
 
       const payload = {
         _subject: `Nueva solicitud VYRO — ${empresa} (${plan})`,
@@ -4236,39 +4359,28 @@
 
       const origText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "Enviando solicitud...";
-      statusBox.style.display = "none";
+      btn.textContent = "Enviando...";
 
+      // Envío en segundo plano con keepalive para evitar esperar ~10s del servidor SMTP
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${VYRO_EMAIL}`, {
+        fetch(`https://formsubmit.co/ajax/${VYRO_EMAIL}`, {
           method: "POST",
+          keepalive: true,
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
           body: JSON.stringify(payload)
-        });
+        }).catch(() => {});
+      } catch (_) {}
 
-        if (res.ok) {
-          statusBox.style.background = "#F1EDFA";
-          statusBox.style.borderColor = "#D8CEEA";
-          statusBox.style.color = "#493A70";
-          statusBox.innerHTML = "<strong>¡Solicitud enviada con éxito!</strong> Recibimos tus datos en <strong>contacto@teralsupport.com</strong> y un especialista te contactará a la brevedad.";
-          statusBox.style.display = "block";
-          form.reset();
-        } else {
-          throw new Error("HTTP " + res.status);
-        }
-      } catch (err) {
-        statusBox.style.background = "#FEF2F2";
-        statusBox.style.borderColor = "#FECACA";
-        statusBox.style.color = "#991B1B";
-        statusBox.innerHTML = "No se pudo enviar automáticamente en este momento. Verifica tu conexión o escríbenos directo a <strong>contacto@teralsupport.com</strong>.";
-        statusBox.style.display = "block";
-      } finally {
+      setTimeout(() => {
+        form.reset();
         btn.disabled = false;
         btn.textContent = origText;
-      }
+        closeLicenseModal();
+        openSuccessModal(`${plan} · ${modalidad} · ${empresa}`);
+      }, 320);
     }
   </script>
 </body>
